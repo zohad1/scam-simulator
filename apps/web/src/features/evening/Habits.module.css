@@ -1,0 +1,132 @@
+.poster {
+  width: min(100% - 32px, 860px);
+  margin: 20px auto 0;
+  overflow: hidden;
+  color: var(--cream);
+  background: var(--green);
+  border: 8px solid var(--yellow);
+  print-color-adjust: exact;
+}
+
+.strip {
+  display: block;
+}
+
+.strip:last-child {
+  transform: scaleY(-1);
+}
+
+.inside {
+  position: relative;
+  padding: 34px clamp(20px, 6vw, 60px) 40px;
+}
+
+.flower {
+  position: absolute;
+  inset-inline-end: -70px;
+  top: -40px;
+  width: 260px;
+}
+
+.proverb {
+  position: relative;
+  max-width: 9em;
+  margin: 0;
+  font-family: var(--paint);
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1;
+  color: var(--yellow);
+  text-shadow:
+    2px 2px 0 var(--ink),
+    4px 4px 0 var(--ink);
+}
+
+:lang(ur) .proverb {
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.inside h2 {
+  margin: 26px 0 14px;
+  font-size: 1.35em;
+}
+
+.inside ol {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: habit;
+}
+
+.inside li {
+  position: relative;
+  padding-inline-start: 62px;
+  counter-increment: habit;
+}
+
+.inside li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-family: "Shrikhand", serif;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+  content: counter(habit);
+  background: var(--yellow);
+  border-radius: 50%;
+}
+
+.inside strong {
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+
+:lang(ur) .inside strong {
+  font-size: 1.15em;
+  line-height: 1.9;
+}
+
+.inside li p,
+.report {
+  margin: 0;
+}
+
+.report {
+  padding-top: 18px;
+  margin-top: 22px;
+  border-top: 2px solid var(--cream);
+}
+
+.print {
+  display: block;
+  min-height: 52px;
+  padding: 4px 28px;
+  margin: 18px auto 0;
+  font-weight: 700;
+  color: #fff;
+  background: var(--blue);
+  border: 0;
+  border-radius: 999px;
+}
+
+.print:hover {
+  background: var(--ink);
+}
+
+@media print {
+  .print {
+    display: none;
+  }
+
+  .poster {
+    width: 100%;
+    margin: 0;
+  }
+}
