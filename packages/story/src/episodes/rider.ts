@@ -64,7 +64,7 @@ export const rider: Episode = {
         },
       ],
       choices: [
-        { say: { en: '7314.', ur: '7314۔' }, to: 'done' },
+        { say: { en: '7314.', ur: '7314' }, to: 'done' },
         {
           say: { en: 'I never give codes to anybody.', ur: 'کوڈ تو کسی کو نہیں بتانا چاہیے۔' },
           to: 'refused',
