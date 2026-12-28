@@ -1,0 +1,136 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.top {
+  display: block;
+  flex: none;
+}
+
+.bottom {
+  display: block;
+  flex: none;
+  margin-top: auto;
+  transform: scaleY(-1);
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px clamp(16px, 4vw, 64px);
+  color: var(--cream);
+}
+
+.name {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.header button {
+  min-width: 90px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 0;
+  border-radius: 999px;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: center;
+  width: 100%;
+  max-width: 1320px;
+  padding: 0 clamp(16px, 5vw, 90px);
+  margin: 0 auto;
+}
+
+/* Two flowers, cut off by the edges. */
+.flowerA,
+.flowerB {
+  position: absolute;
+  z-index: 0;
+}
+
+.flowerA {
+  bottom: -250px;
+  inset-inline-start: -230px;
+  width: 400px;
+}
+
+.flowerB {
+  top: 8%;
+  inset-inline-end: -210px;
+  width: 340px;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  padding: 60px 62px;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 1240px) {
+  .flowerB {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-block: 10px 30px;
+  }
+
+  .flowerA {
+    display: none;
+  }
+}
+
+/* On a real phone, the phone in the story fills it. */
+@media (max-width: 560px) {
+  .page[data-stage="day"] .stage {
+    padding: 0;
+  }
+
+  .page[data-stage="day"] .frame,
+  .page[data-stage="day"] .top,
+  .page[data-stage="day"] .bottom,
+  .page[data-stage="day"] .header {
+    display: none;
+  }
+
+  .page[data-stage="day"] .panel {
+    padding-block: 0;
+  }
+
+  .stage {
+    margin-inline: -16px;
+  }
+}
+
+@media print {
+  .page > :not(main) {
+    display: none;
+  }
+}

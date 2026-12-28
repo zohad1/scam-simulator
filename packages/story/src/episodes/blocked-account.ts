@@ -1,7 +1,7 @@
 import type { Episode } from '../types.ts';
 
 const hangUp = { act: { en: 'Hang up', ur: 'کال بند کریں' }, to: 'after' };
-const give = { say: { en: '5592.', ur: '5592۔' }, to: 'given' };
+const give = { say: { en: '5592.', ur: '5592' }, to: 'given' };
 
 export const blockedAccount: Episode = {
   id: 'blocked-account',

@@ -1,0 +1,71 @@
+:root {
+  /* Enamel paint, as on Pakistani trucks. */
+  --red: #cf1539;
+  --yellow: #ffc81e;
+  --green: #067a45;
+  --blue: #173a9c;
+  --pink: #f0408f;
+  --sky: #1fb0c4;
+  --cream: #fff4d9;
+  --ink: #1c1033;
+  --soft: #635878;
+
+  --paint: "Shrikhand", "Noto Nastaliq Urdu Variable", serif;
+  --body: "Anek Latin Variable", "Noto Nastaliq Urdu Variable", sans-serif;
+
+  color: var(--ink);
+  background: var(--red);
+  font: 18px / 1.4 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nastaliq falls below and rises above its line. */
+:root:lang(ur) {
+  font-size: 16px;
+  line-height: 2.1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore-start lint/complexity/noImportantStyles: must beat every component style */
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    /* biome-ignore-end lint/complexity/noImportantStyles: end of override */
+  }
+}
