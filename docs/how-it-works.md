@@ -47,4 +47,4 @@ The tests walk all 109 ways through the events. They cannot judge the wording. T
 That is not known. The design follows published studies, but this simulator was not tested in one.
 
 **What does the server know about a visitor?**
-Only that some day ended this way. It adds one to ten sums.
+Only that some day ended this way. It adds 1 to each of ten sums.
