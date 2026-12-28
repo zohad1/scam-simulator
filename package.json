@@ -1,0 +1,31 @@
+{
+  "name": "scam-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Live one day with a phone that wants your money. In English and Urdu.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "api": "npm run dev -w apps/api",
+    "build": "npm run build -w apps/web",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "vitest run",
+    "test:e2e": "npm run test:e2e -w apps/web"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
