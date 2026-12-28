@@ -1,0 +1,53 @@
+.choices {
+  display: grid;
+  flex: none;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  animation: arrive 200ms ease-out;
+}
+
+.choices button {
+  min-height: 46px;
+  padding: 7px 18px;
+  font-weight: 620;
+  line-height: 1.25;
+  border-radius: 23px;
+}
+
+:lang(ur) .choices button {
+  padding-block: 2px 6px;
+  line-height: 1.9;
+}
+
+.say {
+  color: #fff;
+  background: var(--blue);
+  border: 2px solid var(--blue);
+}
+
+.act {
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+
+.next {
+  color: var(--ink);
+  background: var(--yellow);
+  border: 2px solid var(--yellow);
+}
+
+.choices button:hover {
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+
+.next:hover {
+  background: #fff;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
