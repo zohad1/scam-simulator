@@ -2,17 +2,20 @@ import rateLimit from '@fastify/rate-limit';
 import { day, type Result } from '@scam-simulator/story';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { dayBody, toEndings } from './endings.ts';
-import type { TallyStore } from './tallies.ts';
+import type { Store } from './tallies.ts';
 
 interface Options {
-  store: TallyStore;
+  store: Store;
   requestsPerMinute: number;
   logger?: boolean;
+  /** Takes the address of a visitor from the header that the proxy sets. */
+  isBehindProxy?: boolean;
 }
 
 export async function createApp(options: Options): Promise<FastifyInstance> {
-  const { store, requestsPerMinute, logger = false } = options;
+  const { store, requestsPerMinute, logger = false, isBehindProxy = false } = options;
   const app = Fastify({
+    trustProxy: isBehindProxy,
     // Addresses are used for the limit, in memory. They are never written down.
     logger: logger ? { serializers: { req: ({ method, url }) => ({ method, url }) } } : false,
     bodyLimit: 2048,
