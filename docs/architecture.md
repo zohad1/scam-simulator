@@ -37,3 +37,11 @@ One table with three columns: event, ending, count. There is no row for a person
 Each day is counted by one statement. Two days at the same moment cannot overwrite each other, and a test with 200 at once proves it.
 
 The site shows a number only when at least 30 days were counted.
+
+## Online
+
+The site runs on Vercel, and the server is one function there. [`api/index.ts`](../api/index.ts) starts the same Fastify app, but the count is in [Supabase](https://supabase.com).
+
+The key in that file is meant to be public. It can only call two functions: read the sums, and add one valid day. The table is in a schema that nobody can reach from outside. The rules are in [`supabase/migrations`](../supabase/migrations), and the tests run them on a real PostgreSQL with the rights of a visitor. Somebody could still add many invented days, so the numbers are a hint, not a study.
+
+Supabase pauses free projects that nobody uses for a while. Then the site works, but shows no count.
