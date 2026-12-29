@@ -1,3 +1,4 @@
+import { day } from '@scam-simulator/story';
 import pg from 'pg';
 import { createApp } from './app.ts';
 import { config } from './config.ts';
@@ -18,7 +19,12 @@ pool.on('error', () => {});
 const store = new TallyStore(pool);
 await store.prepare();
 
-const app = await createApp({ store, requestsPerMinute: config.requestsPerMinute, logger: true });
+const app = await createApp({
+  day,
+  store,
+  requestsPerMinute: config.requestsPerMinute,
+  logger: true,
+});
 await app.listen({ port: config.port, host: config.host });
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {

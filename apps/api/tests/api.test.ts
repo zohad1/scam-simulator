@@ -21,7 +21,7 @@ beforeAll(async () => {
   pool.on('error', () => {});
   const store = new TallyStore(pool);
   await store.prepare();
-  app = await createApp({ store, requestsPerMinute: 1000 });
+  app = await createApp({ day, store, requestsPerMinute: 1000 });
 });
 afterAll(async () => {
   await app?.close();
@@ -69,7 +69,7 @@ describe('API', () => {
   });
 
   it('limits how often one address can write', async () => {
-    const strict = await createApp({ store: new TallyStore(pool), requestsPerMinute: 2 });
+    const strict = await createApp({ day, store: new TallyStore(pool), requestsPerMinute: 2 });
     const codes = [];
     for (let i = 0; i < 3; i++) codes.push((await strict.inject('/api/tallies')).statusCode);
     expect(codes).toEqual([200, 200, 429]);
@@ -78,7 +78,7 @@ describe('API', () => {
 
   it('says so when the database is away, without details', async () => {
     const gone = new pg.Pool({ connectionString: 'postgres://nobody:secret@127.0.0.1:1/none' });
-    const alone = await createApp({ store: new TallyStore(gone), requestsPerMinute: 10 });
+    const alone = await createApp({ day, store: new TallyStore(gone), requestsPerMinute: 10 });
     expect((await alone.inject('/api/health')).statusCode).toBe(503);
     const answer = await alone.inject('/api/tallies');
     expect(answer.statusCode).toBe(500);
