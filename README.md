@@ -2,6 +2,8 @@
 
 **This phone wants your money.** Live one day with it. Some messages are scams. Others are from people who need you, so you cannot simply refuse everybody. In English and Urdu.
 
+**[Open scam-simulator-gamma.vercel.app](https://scam-simulator-gamma.vercel.app)**
+
 [![CI](https://github.com/zohad1/scam-simulator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/scam-simulator/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-cf1539)](LICENSE)
 
