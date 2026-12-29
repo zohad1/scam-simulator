@@ -79,7 +79,7 @@ it('is asked by the server in the same way as the other store', async () => {
     return Response.json(await read());
   });
   const store = new SupabaseStore('https://project.example', 'public-key');
-  const app = await createApp({ store, requestsPerMinute: 100, isBehindProxy: true });
+  const app = await createApp({ day, store, requestsPerMinute: 100, isBehindProxy: true });
   const answer = await app.inject({ method: 'POST', url: '/api/days', payload: goodDay });
   expect(answer.statusCode).toBe(201);
   expect(answer.json().tallies.rider).toEqual({ kept: 1 });
