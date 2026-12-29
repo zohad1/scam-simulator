@@ -4,11 +4,17 @@ import type pg from 'pg';
 export type Ending = { episode: string; result: Result };
 export type Tallies = Record<string, Partial<Record<Result, number>>>;
 
+export interface Store {
+  add(endings: Ending[]): Promise<void>;
+  read(): Promise<Tallies>;
+  isReady(): Promise<boolean>;
+}
+
 /**
  * Only sums are stored: how often each event ended in each way.
  * There is no row for a person or a day, so nothing can be traced back to anybody.
  */
-export class TallyStore {
+export class TallyStore implements Store {
   private readonly pool: pg.Pool;
 
   constructor(pool: pg.Pool) {
